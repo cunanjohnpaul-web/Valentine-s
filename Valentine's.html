@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Envelope 💌</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        /* Envelope container */
+        .envelope {
+            position: relative;
+            width: 350px;
+            height: 220px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        /* The Paper/Letter inside */
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 180px;
+            background: white;
+            bottom: 10px;
+            left: 5%;
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 1s ease-in-out;
+            z-index: 2; /* Sits behind the front flap until it slides up */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Slide up animation */
+        .envelope.open .letter {
+            transform: translateY(-130px);
+            z-index: 5; /* Moves to the very front when opened */
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f8d7da;
+            border-radius: 5px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            z-index: 3;
+        }
+
+        /* Triangle flap */
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f5b5bc;
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 4;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f5b5bc;
+            clip-path: polygon(0 100%, 50% 60%, 100% 100%);
+            z-index: 4;
+        }
+
+        /* Buttons */
+        .buttons {
+            margin-top: 15px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            position: absolute;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background: #ff4b5c;
+            color: white;
+            left: 20px;
+        }
+
+        #noBtn {
+            background: #ccc;
+            left: 120px;
+        }
+
+        /* Love screen */
+        .love-screen {
+            display: none;
+            position: absolute;
+            text-align: center;
+            color: white;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .love-screen img {
+            width: 160px;
+            border-radius: 15px;
+            margin: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0;}
+            to {opacity:1;}
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 4s linear forwards;
+        }
+
+        @keyframes float {
+            from {transform: translateY(0); opacity:1;}
+            to {transform: translateY(-600px); opacity:0;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+    <div class="letter">
+        <h3 style="margin: 0; font-size: 1.1rem;">Will You Be My Valentine? 💖</h3>
+        <div class="buttons">
+            <button id="yesBtn">Yes 💘</button>
+            <button id="noBtn">No 😜</button>
+        </div>
+    </div>
+
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-front"></div>
+</div>
+
+<div class="love-screen" id="loveScreen">
+    <h1>You Said YES!!! 💕</h1>
+    <p>You make my world brighter every day ❤️</p>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

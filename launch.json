@@ -1,0 +1,11 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Valentine Project",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/Valentine's.html"
+        }
+    ]
+}
